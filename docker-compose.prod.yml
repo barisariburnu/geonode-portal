@@ -1,0 +1,10 @@
+services:
+  django:
+    environment:
+      - DEBUG=False
+      # Ensure production settings are used
+      - DJANGO_SETTINGS_MODULE=portal.settings
+  # In production, GeoServer is accessed via Nginx (port 80/443), so we do not expose 8080 directly.
+  # Database is also isolated.
+
+  # You can add production-specific overrides here, such as resource limits or logging drivers.

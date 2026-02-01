@@ -1,0 +1,24 @@
+services:
+  django:
+    # Mount source code for live development
+    volumes:
+      - './src:/usr/src/portal'
+
+    # Enable debug mode
+    environment:
+      - DEBUG=True
+      - DJANGO_SETTINGS_MODULE=portal.settings
+
+    # Expose Django port for direct access
+    ports:
+      - "8000:8000"
+
+  geoserver:
+    # Expose GeoServer port for direct access
+    ports:
+      - "8080:8080"
+
+  db:
+    # Expose PostgreSQL port for direct database access
+    ports:
+      - "5432:5432"
