@@ -53,8 +53,10 @@ Before starting any services, you **MUST** edit the `.env` file. The security of
 | `SITEURL` | Public URL of your site (e.g., `https://myportal.com/`) | **High** - Affects links and OGC services. |
 
 **Optional / Recommended:**
--   `ALLOWED_HOSTS`: Add your domain name here (e.g., `['django', 'localhost', 'myportal.com']`).
+-   `ALLOWED_HOSTS`: Add your domain name here (e.g., `['django', 'localhost', 'barisariburnu.com.tr']`).
 -   `LETSENCRYPT_MODE`: Set to `production` if you want automatic SSL certificates (requires a valid public domain).
+-   `DJANGO_EXTERNAL_PORT`, `GEOSERVER_EXTERNAL_PORT`, `POSTGRES_EXTERNAL_PORT`: Ports exposed on the host for development/debugging.
+-   `HTTP_PORT`, `HTTPS_PORT`: Main Nginx entry ports (Default: 8088, 8443).
 
 ---
 
@@ -77,9 +79,9 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml logs -f django
 ```
 
 **Access Points (Dev):**
--   **Portal (Nginx):** [http://localhost](http://localhost)
--   **GeoServer:** [http://localhost:8080/geoserver/](http://localhost:8080/geoserver/)
--   **Django Admin:** [http://localhost:8000/admin/](http://localhost:8000/admin/)
+-   **Portal (Nginx):** [http://localhost:8088](http://localhost:8088)
+-   **GeoServer:** [http://localhost:8088/geoserver/](http://localhost:8088/geoserver/)
+-   **Django Admin:** [http://localhost:8000/admin/](http://localhost:8000/admin/) (via `DJANGO_EXTERNAL_PORT`)
 
 ---
 
@@ -94,8 +96,10 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 ```
 
 **Access Points (Prod):**
--   **Portal:** [http://localhost](http://localhost) (or your `SITEURL`)
+**Access Points (Prod):**
+-   **Portal:** `SITEURL` defined in `.env` (e.g., `https://barisariburnu.com.tr/`)
 -   **GeoServer:** Accessible internally via Nginx proxy at `/geoserver/`.
+-   **Cloudflare Tunnel:** Configure your tunnel to point to `http://localhost:8088` (or the value of `HTTP_PORT`).
 
 ---
 

@@ -11,14 +11,14 @@ services:
 
     # Expose Django port for direct access
     ports:
-      - "8000:8000"
+      - "${DJANGO_EXTERNAL_PORT}:8000"
 
   geoserver:
     # Expose GeoServer port for direct access
     ports:
-      - "8080:8080"
+      - "${GEOSERVER_EXTERNAL_PORT}:8080"
 
   db:
     # Expose PostgreSQL port for direct database access
     ports:
-      - "5432:5432"
+      - "${POSTGRES_EXTERNAL_PORT}:5432"
